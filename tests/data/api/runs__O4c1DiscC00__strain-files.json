@@ -1,0 +1,64 @@
+{
+    "next": null,
+    "previous": null,
+    "results_count": 6,
+    "results_per_page": 500,
+    "num_pages": 1,
+    "page_number": 1,
+    "results": [
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "H1",
+            "sample_rate_kHz": 16,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/H-H1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/H-H1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/H1-1422962688-16kHz"
+        },
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "L1",
+            "sample_rate_kHz": 16,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/L-L1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/L-L1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/L1-1422962688-16kHz"
+        },
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "V1",
+            "sample_rate_kHz": 16,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/V-V1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_16KHZ_R1/1422917632/V-V1_GWOSC_O4c1DiscC00_16KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/V1-1422962688-16kHz"
+        },
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "H1",
+            "sample_rate_kHz": 4,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/H-H1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/H-H1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/H1-1422962688-4kHz"
+        },
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "L1",
+            "sample_rate_kHz": 4,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/L-L1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/L-L1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/L1-1422962688-4kHz"
+        },
+        {
+            "gps_start": 1422962688,
+            "utc_start": "2025-02-07T11:24:30",
+            "detector": "V1",
+            "sample_rate_kHz": 4,
+            "hdf5_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/V-V1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.hdf5",
+            "gwf_url": "https://gwosc.org/archive/data/O4c1DiscC00_4KHZ_R1/1422917632/V-V1_GWOSC_O4c1DiscC00_4KHZ_R1-1422962688-4096.gwf",
+            "detail_url": "https://gwosc.org/api/v2/strain-files/V1-1422962688-4kHz"
+        }
+    ]
+}

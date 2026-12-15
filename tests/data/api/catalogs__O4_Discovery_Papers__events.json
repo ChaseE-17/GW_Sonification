@@ -1,0 +1,116 @@
+{
+    "next": null,
+    "previous": null,
+    "results_count": 8,
+    "results_per_page": 500,
+    "num_pages": 1,
+    "page_number": 1,
+    "results": [
+        {
+            "name": "GW250207_115645",
+            "shortName": "GW250207_115645-v1",
+            "gps": 1422964623.3,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/k8et-b503",
+            "detectors": [
+                "H1",
+                "L1",
+                "V1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW250207_115645-v1"
+        },
+        {
+            "name": "GW250114_082203",
+            "shortName": "GW250114_082203-v1",
+            "gps": 1420878141.2,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/1g4j-2028",
+            "detectors": [
+                "H1",
+                "L1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW250114_082203-v1"
+        },
+        {
+            "name": "GW241110_124123",
+            "shortName": "GW241110_124123-v1",
+            "gps": 1415277701.7,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/46xh-t016",
+            "detectors": [
+                "H1",
+                "L1",
+                "V1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW241110_124123-v1"
+        },
+        {
+            "name": "GW241011_233834",
+            "shortName": "GW241011_233834-v1",
+            "gps": 1412725132.9,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/3drz-8m81",
+            "detectors": [
+                "H1",
+                "V1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW241011_233834-v1"
+        },
+        {
+            "name": "GW240925_005809",
+            "shortName": "GW240925_005809-v1",
+            "gps": 1411261108.0,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/d2tg-qv58",
+            "detectors": [
+                "H1",
+                "L1",
+                "V1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW240925_005809-v1"
+        },
+        {
+            "name": "GW231123_135430",
+            "shortName": "GW231123_135430-v1",
+            "gps": 1384782888.6,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/anj7-6q40",
+            "detectors": [
+                "H1",
+                "L1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW231123_135430-v1"
+        },
+        {
+            "name": "GW230814_230901",
+            "shortName": "GW230814_230901-v2",
+            "gps": 1376089759.8,
+            "version": 2,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/amj3-kd70",
+            "detectors": [
+                "H1",
+                "L1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW230814_230901-v2"
+        },
+        {
+            "name": "GW230529_181500",
+            "shortName": "GW230529_181500-v1",
+            "gps": 1369419318.7,
+            "version": 1,
+            "catalog": "O4_Discovery_Papers",
+            "doi": "https://doi.org/10.7935/6k89-7q62",
+            "detectors": [
+                "L1"
+            ],
+            "detail_url": "https://gwosc.org/api/v2/event-versions/GW230529_181500-v1"
+        }
+    ]
+}
