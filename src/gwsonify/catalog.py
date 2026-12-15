@@ -177,7 +177,9 @@ class Event:
 
         Combines the event-version files (32 s and 4096 s; published for older catalogs,
         possibly under another version of the same event, since the strain is shared)
-        with the bulk 4096 s files that exist for every event.
+        with the bulk 4096 s files that exist for every event. If GWOSC lists no bulk
+        files for the event (it can miss events that only appear in a catalog), the
+        run's bulk files around the merger time are used instead.
         """
         khz = {4096: 4, 16384: 16}[int(sample_rate)]
         files: list[StrainFile] = []
@@ -191,7 +193,10 @@ class Event:
                     files.append(StrainFile(item["detector"], int(sample_rate),
                                             float(item["gps_start"]), float(item["duration"]),
                                             item["download_url"], rank))
-        for item in _paged(f"{API}/events/{self.name}/strain-files"):
+        bulk = _paged(f"{API}/events/{self.name}/strain-files")
+        if not bulk and self.run:
+            bulk = _run_strain_files(self.run, self.gps)
+        for item in bulk:
             if item.get("sample_rate_kHz") == khz and item.get("hdf5_url"):
                 files.append(StrainFile(item["detector"], int(sample_rate),
                                         float(item["gps_start"]), 4096.0, item["hdf5_url"],
@@ -245,6 +250,30 @@ def _paged(url: str, params: dict | None = None) -> list[dict]:
     return out
 
 
+def _run_strain_files(run: str, gps: float, span: float = 4096.0) -> list[dict]:
+    """Bulk strain files of ``run`` near ``gps`` (within ``span`` seconds).
+
+    A whole run lists tens of thousands of files, so the query starts near ``gps``
+    (GWOSC's ``start`` filter) and stops paging once files begin after ``gps + span``
+    (the listing is sorted by GPS time).
+    """
+    url: str | None = f"{API}/runs/{run}/strain-files"
+    params: dict | None = {"start": int(gps - span), "pagesize": 500}
+    out: list[dict] = []
+    while url:
+        try:
+            data = get_json(url, params=params)
+        except FileNotFoundError:
+            return out
+        for item in data.get("results", []):
+            if float(item["gps_start"]) > gps + span:
+                return out
+            if float(item["gps_start"]) + span >= gps - span:
+                out.append(item)
+        url, params = data.get("next"), None
+    return out
+
+
 # ---------------------------------------------------------------------------------------
 # Name resolution
 # ---------------------------------------------------------------------------------------
@@ -252,9 +281,48 @@ def _paged(url: str, params: dict | None = None) -> list[dict]:
 _SPEC = re.compile(r"^(?P<name>[^@]+?)(?:-v(?P<version>\d+))?(?:@(?P<catalog>.+))?$")
 
 
+def _catalog_versions() -> dict[str, list[dict]]:
+    """Event versions by event name, built from every catalog's event listing.
+
+    GWOSC can list an event in a catalog while ``/events`` does not know it (seen for
+    GW250207_115645 in O4_Discovery_Papers, 2026-12). This index is the fallback for
+    such events. It costs one request per catalog (cached like all API responses).
+    """
+    index: dict[str, list[dict]] = {}
+    for cat in _paged(f"{API}/catalogs"):
+        for e in _paged(f"{API}/catalogs/{cat['name']}/events"):
+            index.setdefault(e["name"], []).append({
+                "version": e["version"],
+                "catalog": e["catalog"],
+                "detail_url": e.get("detail_url")
+                or f"{API}/event-versions/{e['name']}-v{e['version']}",
+            })
+    return index
+
+
+def _catalog_only_event(name: str) -> dict | None:
+    """An ``/events``-style record for an event found only in catalog listings.
+
+    Matches the full name, or a short name (``GW250207``) when exactly one event has it.
+    """
+    index = _catalog_versions()
+    upper = name.upper()
+    matches = [k for k in index if k.upper() == upper]
+    if not matches:
+        short = [k for k in index if k.upper().split("_")[0] == upper]
+        matches = short if len(short) == 1 else []
+    if not matches:
+        return None
+    full = matches[0]
+    log.info("GWOSC's /events does not list %s; resolved it from its catalog listing.", full)
+    return {"name": full, "aliases": [full],
+            "versions": sorted(index[full], key=lambda v: v["version"])}
+
+
 def list_events(catalog: str | None = None) -> list[dict]:
     """Return GWOSC events as dicts with ``name``, ``aliases`` and ``catalogs``.
 
+    Includes events that appear only in catalog listings (see :func:`_catalog_versions`).
     With ``catalog``, only that catalog's events (``gps``, ``detectors`` included).
     """
     if catalog:
@@ -270,11 +338,17 @@ def list_events(catalog: str | None = None) -> list[dict]:
              "gps": e["gps"], "detectors": e.get("detectors", [])}
             for e in _paged(f"{API}/catalogs/{catalog}/events")
         ]
-    return [
+    events = [
         {"name": e["name"], "aliases": e.get("aliases", []),
          "catalogs": sorted({v["catalog"] for v in e.get("versions", [])})}
         for e in _paged(f"{API}/events")
     ]
+    known = {n for e in events for n in (e["name"], *e["aliases"])}
+    for name, versions in _catalog_versions().items():
+        if name not in known:
+            events.append({"name": name, "aliases": [],
+                           "catalogs": sorted({v["catalog"] for v in versions})})
+    return events
 
 
 def suggest(name: str, limit: int = 5) -> list[str]:
@@ -308,6 +382,8 @@ def get_event(spec: str) -> Event:
     try:
         ev = get_json(f"{API}/events/{name}")
     except FileNotFoundError:
+        ev = _catalog_only_event(name)
+    if ev is None:
         hints = suggest(name)
         hint = f" Did you mean: {', '.join(hints)}?" if hints else ""
         raise GwsonifyError(

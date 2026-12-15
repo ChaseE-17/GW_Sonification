@@ -24,10 +24,16 @@ def test_gw150914_chirp_is_loudest_near_merger(tmp_path):
 
 
 def test_newest_catalog_event_resolves():
-    events = gwsonify.list_events()
-    newest = max(events, key=lambda e: e["name"])
+    # Pick the newest event by GPS time, not by name: names are not all date-like
+    # (e.g. "blind_injection" sorts after every "GW..." name).
+    catalogs = sorted({c for e in gwsonify.list_events() for c in e["catalogs"]})
+    newest = max(
+        (e for c in catalogs for e in gwsonify.list_events(catalog=c)),
+        key=lambda e: e["gps"],
+    )
     ev = gwsonify.get_event(newest["name"])
     assert ev.gps > 1.4e9 and ev.catalog
+    assert ev.gps == pytest.approx(newest["gps"], abs=1.0)
 
 
 @pytest.mark.model

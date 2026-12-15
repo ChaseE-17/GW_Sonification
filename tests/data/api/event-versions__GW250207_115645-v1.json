@@ -1,0 +1,22 @@
+{
+    "name": "GW250207_115645",
+    "gps": 1422964623.3,
+    "version": 1,
+    "catalog": "O4_Discovery_Papers",
+    "run": "O4c1DiscC00",
+    "grace_id": "S250207bg",
+    "aliases": [
+        "GW250207_115645"
+    ],
+    "gcn_notice": "https://gcn.gsfc.nasa.gov/notices_l/S250207bg.lvc",
+    "gcn_circular": "https://gcn.nasa.gov/circulars?query=S250207bg",
+    "doi": "https://doi.org/10.7935/k8et-b503",
+    "detectors": [
+        "H1",
+        "L1",
+        "V1"
+    ],
+    "parameters_url": "https://gwosc.org/api/v2/event-versions/GW250207_115645-v1/parameters",
+    "timelines_url": "https://gwosc.org/api/v2/event-versions/GW250207_115645-v1/timelines",
+    "strain_files_url": "https://gwosc.org/api/v2/event-versions/GW250207_115645-v1/strain-files"
+}

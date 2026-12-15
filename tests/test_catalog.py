@@ -96,3 +96,50 @@ def test_list_events(fake_api):
     events = C.list_events()
     names = {e["name"] for e in events}
     assert {"GW150914", "GW170817"} <= names
+
+
+# -- events listed by a catalog but missing from /events ------------------------------
+# GWOSC lists GW250207_115645 in O4_Discovery_Papers, but /events/GW250207_115645 and
+# /events/GW250207_115645/strain-files return 404 (seen 2026-12-15). Its strain is only
+# listed under its run, O4c1DiscC00. Fixtures recorded 2026-12-15.
+CATALOG_ONLY = "GW250207_115645"
+
+
+def test_catalog_only_event_resolves(fake_api):
+    ev = C.get_event(CATALOG_ONLY)
+    assert ev.spec == f"{CATALOG_ONLY}-v1"
+    assert ev.catalog == "O4_Discovery_Papers"
+    assert ev.gps == pytest.approx(1422964623.3)
+    assert ev.run == "O4c1DiscC00"
+    assert ev.listed_detectors == ("H1", "L1", "V1")
+    assert ev.preferred_pe().label == "Combined"
+    assert C.get_event("GW250207").spec == f"{CATALOG_ONLY}-v1"  # short name, like /events
+
+
+def test_catalog_only_event_version_and_catalog_specs(fake_api):
+    assert C.get_event(f"{CATALOG_ONLY}-v1").version == 1
+    assert C.get_event(f"{CATALOG_ONLY}@O4_Discovery_Papers").version == 1
+    with pytest.raises(GwsonifyError, match="no version matching"):
+        C.get_event(f"{CATALOG_ONLY}-v9")
+
+
+def test_catalog_only_event_is_listed_and_suggested(fake_api):
+    events = {e["name"]: e for e in C.list_events()}
+    assert events[CATALOG_ONLY]["catalogs"] == ["O4_Discovery_Papers"]
+    assert len(events) == len(C.list_events())  # no duplicates
+    assert CATALOG_ONLY in C.suggest("GW250207")
+
+
+def test_catalog_only_event_strain_falls_back_to_run_listing(fake_api):
+    ev = C.get_event(CATALOG_ONLY)
+    assert ev.detectors(4096) == ["H1", "L1", "V1"]
+    assert ev.detectors(16384) == ["H1", "L1", "V1"]
+    f = S.pick_file(ev.strain_files(4096), "H1", ev.gps - 16, ev.gps + 16)
+    assert f.duration == 4096.0 and f.gps_start == 1422962688
+    assert "O4c1DiscC00" in f.url
+
+
+def test_normal_events_do_not_scan_catalogs_or_runs(fake_api):
+    ev = C.get_event("GW150914")
+    ev.strain_files(4096)
+    assert not [u for u in fake_api if "/catalogs" in u or "/runs/" in u]
